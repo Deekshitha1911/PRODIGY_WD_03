@@ -1,0 +1,138 @@
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #a8edea, #fed6e3); /* peaceful pastel gradient */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.players {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.player-x {
+  color: #1a73e8; /* calm blue */
+}
+
+.player-o {
+  color: #e91e63; /* calm pink */
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.cell {
+  background: #fefefe;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #333;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.cell:hover {
+  background: #e6f0ff;
+  transform: scale(1.05);
+}
+
+/* Winning cell effects */
+@keyframes pulse-x {
+  0% { box-shadow: 0 0 10px #1a73e8; }
+  50% { box-shadow: 0 0 25px #1a73e8; }
+  100% { box-shadow: 0 0 10px #1a73e8; }
+}
+
+@keyframes pulse-o {
+  0% { box-shadow: 0 0 10px #e91e63; }
+  50% { box-shadow: 0 0 25px #e91e63; }
+  100% { box-shadow: 0 0 10px #e91e63; }
+}
+
+.winning-cell-x {
+  background: #d2e3fc;
+  animation: pulse-x 1s infinite;
+}
+
+.winning-cell-o {
+  background: #fddde6;
+  animation: pulse-o 1s infinite;
+}
+
+#status {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: #4CAF50;
+  color: white;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+#resetScores {
+  background: #e91e63;
+}
+
+#resetScores:hover {
+  background: #c2185b;
+}
+
+#playAgain {
+  background: #2196F3;
+}
+
+#playAgain:hover {
+  background: #1976D2;
+}
